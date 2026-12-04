@@ -1,6 +1,6 @@
 # Failure States in Agent Skills and Context Files
 
-Audit compiled skills against all 16 failure states below before shipping. Each pattern comes from real multi-skill consolidations and context-file ablations.
+Audit compiled skills against all 17 failure states below before shipping. Each pattern comes from real multi-skill consolidations, cross-model ports, and context-file ablations.
 
 ---
 
@@ -99,3 +99,9 @@ Audit compiled skills against all 16 failure states below before shipping. Each 
 - **Why It Hurts Agents:** Lossy pruning silently breaks edge cases while keeping placebo prose that scores identically to having no skill at all.
 - **Detection:** Check for a missing ablation scorecard, missing known-bad test proof, or unanchored self-grading.
 - **Fix:** Prove every check fails on a known-bad fixture first, then run 3-condition blinded ablation and score it with `score_ablation.py`.
+
+### 17. Cross-Model Mismatch (Unported Model Quirks)
+- **Sign:** A skill written for one model family is copied verbatim onto another (for example, Claude-style XML and ALL-CAPS rules on Gemini, Gemini native-audio instructions on Claude, or step-by-step `<scratchpad>` scripts on reasoning models like Codex/o-series).
+- **Why It Hurts Agents:** Causes hallucinated sensory verdicts, over-caution or early stopping, wasted tokens on dead formatting syntax, or reasoning degradation on the target model.
+- **Detection:** Audit for locked harness tool names, assumed modalities (hearing/vision/parallel subagents), chain-of-thought micromanagement, and screaming warnings; run a 2-task smoke ablation on the target agent.
+- **Fix:** Keep one harness-neutral core `SKILL.md`, enforce invariants in code, apply subtle target-agent adjustments from `references/agent-model-tuning.md`, and verify on the target model.

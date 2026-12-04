@@ -1,22 +1,22 @@
 {
-  "name": "skill-compiler-marketplace",
+  "name": "consolidate-skillz-marketplace",
   "owner": {
     "name": "edsmashd",
-    "url": "https://github.com/edsmashd/skill-compiler"
+    "url": "https://github.com/edsmashd/consolidate-skillz"
   },
   "metadata": {
-    "description": "Official marketplace manifest for skill-compiler (edsmashd/skill-compiler)."
+    "description": "Official marketplace manifest for consolidate-skillz (edsmashd/consolidate-skillz)."
   },
   "plugins": [
     {
-      "name": "skill-compiler",
+      "name": "consolidate-skillz",
       "source": "./",
       "skills": [
         "./"
       ],
-      "description": "Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills with deterministic verification and blinded ablation proof.",
-      "version": "1.0.0",
-      "repository": "https://github.com/edsmashd/skill-compiler"
+      "description": "Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex with deterministic verification and blinded ablation proof.",
+      "version": "1.1.0",
+      "repository": "https://github.com/edsmashd/consolidate-skillz"
     }
   ]
 }

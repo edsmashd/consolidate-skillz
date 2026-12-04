@@ -27,5 +27,5 @@ jobs:
       - name: Run unit and fixture test suite
         run: python tests/test_tools.py
 
-      - name: Self-lint skill-compiler strictly
+      - name: Self-lint consolidate-skillz strictly
         run: python scripts/lint_compiled_skill.py . --strict

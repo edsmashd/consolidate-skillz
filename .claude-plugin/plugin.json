@@ -1,21 +1,22 @@
 {
-  "name": "skill-compiler",
-  "version": "1.0.0",
-  "description": "Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills with code-enforced checks and blinded ablation proof.",
+  "name": "consolidate-skillz",
+  "version": "1.1.0",
+  "description": "Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex with code-enforced checks and blinded ablation proof.",
   "author": {
     "name": "edsmashd"
   },
   "license": "MIT",
-  "repository": "https://github.com/edsmashd/skill-compiler",
-  "homepage": "https://github.com/edsmashd/skill-compiler",
+  "repository": "https://github.com/edsmashd/consolidate-skillz",
+  "homepage": "https://github.com/edsmashd/consolidate-skillz",
   "skills": [
     "./"
   ],
   "keywords": [
     "agent skills",
-    "skill compiler",
+    "consolidate skillz",
     "context engineering",
     "ablation",
+    "cross-model porting",
     "AGENTS.md",
     "CLAUDE.md",
     "meta-skill"

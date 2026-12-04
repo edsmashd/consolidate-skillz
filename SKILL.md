@@ -1,13 +1,13 @@
 ---
-name: skill-compiler
-description: Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills with code-enforced checks and blinded ablation proof. Use when consolidating overlapping skills or auditing context bloat.
+name: consolidate-skillz
+description: Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex with code-enforced checks and blinded ablation proof.
 license: MIT
 metadata:
   author: edsmashd
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
-# Skill Compiler
+# Consolidate Skillz
 
 Agent-facing prose degrades execution when it grows bloated, duplicated, stale, or contradictory. Compile unstructured instructions into the smallest irreducible set of rules, convert enforceable rules into code, load specialization on demand, and prove the result through deterministic lints and blinded ablation.
 
@@ -24,6 +24,7 @@ Read each reference only at the step that requires it.
 | [references/decompile-recompile-workflows.md](references/decompile-recompile-workflows.md) | Step 1 or Step 4, to select a workflow topology, build the Decompile IR, and race candidate architectures |
 | [references/claim-triage-rubric.md](references/claim-triage-rubric.md) | Step 2 or Step 3, to triage claims into code vs prose, log conflicts, and track provenance and licenses |
 | [references/module-architecture.md](references/module-architecture.md) | Step 4, to design the Hub + On-Demand Modules layout, scope tiers, budgets, and cross-harness parity |
+| [references/agent-model-tuning.md](references/agent-model-tuning.md) | Step 4, when porting or subtly tuning skills across Claude, Gemini, and ChatGPT/Codex |
 | [references/failure-states.md](references/failure-states.md) | Step 5, to run the pre-ship audit and 3-lens stress test against known skill pathologies |
 | [references/ablation-and-proof.md](references/ablation-and-proof.md) | Step 6, to run blinded 3-condition ablation, file-open leak audits, and anti-reward-hacking checks |
 
@@ -75,6 +76,7 @@ Read [references/module-architecture.md](references/module-architecture.md).
 2. Write the root `SKILL.md` as a lean map (`<= 200` lines, frontmatter `description <= 280` chars) in a single authoritative voice. Never narrate the consolidation history inside operational `SKILL.md` files; place history in `references/provenance.md` and `LICENSE-NOTICE.md`.
 3. Route optional depth into typed sub-skill modules (`modules/tools/<name>/SKILL.md`, `modules/outcomes/<name>/SKILL.md` or `modules/workflows/`, `modules/styles/<name>/SKILL.md`), each `<= 180` lines and declaring explicit **When to invoke** and **When NOT to invoke** boundaries at the top. Omit speculative modules with no real source support.
 4. Ensure cross-harness parity across Claude Code, Antigravity, Codex, Cursor, and Gemini CLI by anchoring critical invariants in hub `SKILL.md` and `hooks/hooks.json`, never solely in harness-specific files.
+5. When porting skills across model families (for example ChatGPT/Claude -> Gemini, or Gemini/ChatGPT -> Claude), read [references/agent-model-tuning.md](references/agent-model-tuning.md) to strip source-model quirks, handle sensory/tool asymmetries, and keep one portable core with thin target-agent adjustments.
 
 ### Step 5: Stress-test and deterministic lint
 

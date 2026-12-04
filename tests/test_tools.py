@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit and CLI integration tests for skill-compiler verification tools."""
+"""Unit and CLI integration tests for consolidate-skillz verification tools."""
 
 import json
 import subprocess

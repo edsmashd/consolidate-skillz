@@ -1,13 +1,13 @@
-# Skill Compiler
+# Consolidate Skillz
 
-An open-source, MIT-licensed meta-skill and zero-dependency Python verification toolkit that takes bloated, overlapping, contradictory, or outdated agent skills, rules, and context files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`) and compiles them into lean, code-enforced hub-and-spoke meta-skills backed by blinded ablation proof.
+An open-source, MIT-licensed meta-skill and zero-dependency Python verification toolkit that takes bloated, overlapping, contradictory, or outdated agent skills, rules, and context files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`) and compiles them into lean, code-enforced hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex and backed by blinded ablation proof.
 
 ## What it does
 
 1. **Inventories and decompiles** every skill, reference doc, hook, and helper script, measuring always-on vs on-demand token tax, YAML syntax defects, trigger collisions, concrete path leaks, passive opt-in phrasing, and numeric constant drift.
 2. **Triages prose vs code:** deletes restatements and model-handicapping workarounds, converts mechanically enforceable rules into linters, schemas, hooks, or tests, and isolates machine/brand specifics into `profiles/_template/`.
 3. **Reconciles conflicts explicitly** by domain scoping, live resource state, or sharper defaults (`references/conflict-log.md`), preserving specialized native tools instead of flattening them.
-4. **Compiles hub-and-spoke modules** with strict token/line budgets, explicit positive and negative module boundaries, and cross-harness parity.
+4. **Compiles hub-and-spoke modules** with strict token/line budgets, explicit positive and negative module boundaries, cross-harness parity, and subtle cross-model tuning (`references/agent-model-tuning.md`) for porting skills cleanly across Claude, Gemini, and ChatGPT/Codex.
 5. **Verifies empirically** via deterministic linting, known-bad failure proof, transcript file-open audits, and blinded 3-condition ablation (`Original` vs `Compiled` vs `Zero-Skill`).
 
 ## Installation
@@ -15,32 +15,32 @@ An open-source, MIT-licensed meta-skill and zero-dependency Python verification 
 ### Claude Code (plugin marketplace)
 
 ```bash
-claude plugin marketplace add edsmashd/skill-compiler
-claude plugin install skill-compiler@skill-compiler-marketplace
+claude plugin marketplace add edsmashd/consolidate-skillz
+claude plugin install consolidate-skillz@consolidate-skillz-marketplace
 ```
 
 ### Claude Code (manual clone)
 
 ```bash
-git clone https://github.com/edsmashd/skill-compiler.git ~/.claude/skills/skill-compiler
+git clone https://github.com/edsmashd/consolidate-skillz.git ~/.claude/skills/consolidate-skillz
 ```
 
 ### Antigravity / Codex / Universal Agent Skills
 
 ```bash
-git clone https://github.com/edsmashd/skill-compiler.git ~/.agents/skills/skill-compiler
+git clone https://github.com/edsmashd/consolidate-skillz.git ~/.agents/skills/consolidate-skillz
 ```
 
 ### Cursor
 
 ```bash
-git clone https://github.com/edsmashd/skill-compiler.git .cursor/skills/skill-compiler
+git clone https://github.com/edsmashd/consolidate-skillz.git .cursor/skills/consolidate-skillz
 ```
 
 ### Gemini CLI
 
 ```bash
-git clone https://github.com/edsmashd/skill-compiler.git ~/.gemini/skills/skill-compiler
+git clone https://github.com/edsmashd/consolidate-skillz.git ~/.gemini/skills/consolidate-skillz
 ```
 
 ### Web chat
@@ -50,8 +50,8 @@ Upload `SKILL.md` and the `references/` folder directly into your conversation o
 ## Quickstart prompt
 
 ```text
-Use skill-compiler to audit and consolidate the skills in <path-to-skills> into a staging folder <staging-dir>.
-Run scripts/inventory_skills.py first, triage prose into deterministic checks where possible, reconcile conflicts into references/conflict-log.md, lint with --strict, and produce a blinded ablation plan.
+Use consolidate-skillz to audit and consolidate the skills in <path-to-skills> into a staging folder <staging-dir>.
+Run scripts/inventory_skills.py first, triage prose into deterministic checks where possible, reconcile conflicts into references/conflict-log.md, tune for <Claude|Gemini|Codex> using references/agent-model-tuning.md, lint with --strict, and produce a blinded ablation plan.
 ```
 
 ## CLI tools (Python 3.8+, stdlib only)
@@ -83,7 +83,7 @@ Computes per-condition medians and deltas across `original`, `compiled`, and `ze
 
 ## Failure states caught
 
-| # | Failure state | How `skill-compiler` stops it |
+| # | Failure state | How `consolidate-skillz` stops it |
 |---|---|---|
 | 1 | Contradictory domain-unscoped defaults | Explicit medium scoping + `references/conflict-log.md` |
 | 2 | Cross-file duplication and bloat | Token inventory + deduplication + on-demand routing |
@@ -101,6 +101,7 @@ Computes per-condition medians and deltas across `original`, `compiled`, and `ze
 | 14 | Speculative empty modules | Every module requires provenance and distinct rules |
 | 15 | Stale constant drift across scripts | `THRESHOLD_DRIFT` scans both markdown and `scripts/` |
 | 16 | Unverified self-graded compilation | Known-bad failure proofs + blinded 3-condition ablation |
+| 17 | Cross-model mismatch (unported quirks) | Portable core + `references/agent-model-tuning.md` + target-model ablation |
 
 ## Running the tests
 
