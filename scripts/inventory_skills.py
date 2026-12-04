@@ -784,9 +784,9 @@ def analyze_corpus(
                     repo_docs.append(
                         SupportingFileRecord(
                             path=rel,
-                            kind="repo_doc",
-                            lines=len(text.splitlines()),
                             bytes=len(text.encode("utf-8")),
+                            lines=len(text.splitlines()),
+                            words=len(text.split()),
                             approx_tokens=approx_tokens(text),
                         )
                     )
