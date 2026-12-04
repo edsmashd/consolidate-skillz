@@ -1,0 +1,23 @@
+{
+  "name": "skill-compiler",
+  "version": "1.0.0",
+  "description": "Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills with code-enforced checks and blinded ablation proof.",
+  "author": {
+    "name": "edsmashd"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/edsmashd/skill-compiler",
+  "homepage": "https://github.com/edsmashd/skill-compiler",
+  "skills": [
+    "./"
+  ],
+  "keywords": [
+    "agent skills",
+    "skill compiler",
+    "context engineering",
+    "ablation",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "meta-skill"
+  ]
+}

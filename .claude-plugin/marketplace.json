@@ -1,0 +1,22 @@
+{
+  "name": "skill-compiler-marketplace",
+  "owner": {
+    "name": "edsmashd",
+    "url": "https://github.com/edsmashd/skill-compiler"
+  },
+  "metadata": {
+    "description": "Official marketplace manifest for skill-compiler (edsmashd/skill-compiler)."
+  },
+  "plugins": [
+    {
+      "name": "skill-compiler",
+      "source": "./",
+      "skills": [
+        "./"
+      ],
+      "description": "Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills with deterministic verification and blinded ablation proof.",
+      "version": "1.0.0",
+      "repository": "https://github.com/edsmashd/skill-compiler"
+    }
+  ]
+}

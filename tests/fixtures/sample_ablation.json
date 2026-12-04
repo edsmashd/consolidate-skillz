@@ -1,0 +1,171 @@
+{
+  "ablation_id": "web-craft-consolidation-v1",
+  "prune_rule": {
+    "min_gain_over_zero": 2.0,
+    "max_regression_vs_original": 0.5,
+    "min_token_reduction_pct": 50.0
+  },
+  "expected_files": [
+    "SKILL.md",
+    "references/core-rules.md",
+    "modules/tools/css-grid/SKILL.md",
+    "modules/outcomes/audit-page/SKILL.md",
+    "references/unused-checklist.md"
+  ],
+  "tasks": [
+    {
+      "task_id": "responsive-dashboard-grid",
+      "max_score": 10,
+      "replicates": {
+        "original": [
+          {
+            "score": 8.0,
+            "always_on_tokens": 2400,
+            "total_tokens": 11200,
+            "opened_files": []
+          },
+          {
+            "score": 7.5,
+            "always_on_tokens": 2400,
+            "total_tokens": 11800,
+            "opened_files": []
+          },
+          {
+            "score": 8.0,
+            "always_on_tokens": 2400,
+            "total_tokens": 10900,
+            "opened_files": []
+          }
+        ],
+        "compiled": [
+          {
+            "score": 9.0,
+            "always_on_tokens": 160,
+            "total_tokens": 4200,
+            "opened_files": [
+              "SKILL.md",
+              "references/core-rules.md",
+              "modules/tools/css-grid/SKILL.md"
+            ]
+          },
+          {
+            "score": 8.5,
+            "always_on_tokens": 160,
+            "total_tokens": 4500,
+            "opened_files": [
+              "SKILL.md",
+              "references/core-rules.md",
+              "modules/tools/css-grid/SKILL.md"
+            ]
+          },
+          {
+            "score": 9.0,
+            "always_on_tokens": 160,
+            "total_tokens": 4100,
+            "opened_files": [
+              "SKILL.md",
+              "modules/tools/css-grid/SKILL.md"
+            ]
+          }
+        ],
+        "zero_skill": [
+          {
+            "score": 5.5,
+            "always_on_tokens": 0,
+            "total_tokens": 2800,
+            "opened_files": []
+          },
+          {
+            "score": 6.0,
+            "always_on_tokens": 0,
+            "total_tokens": 2950,
+            "opened_files": []
+          },
+          {
+            "score": 5.0,
+            "always_on_tokens": 0,
+            "total_tokens": 2700,
+            "opened_files": []
+          }
+        ]
+      }
+    },
+    {
+      "task_id": "accessibility-page-audit",
+      "max_score": 10,
+      "replicates": {
+        "original": [
+          {
+            "score": 8.0,
+            "always_on_tokens": 2400,
+            "total_tokens": 10500,
+            "opened_files": []
+          },
+          {
+            "score": 8.5,
+            "always_on_tokens": 2400,
+            "total_tokens": 10100,
+            "opened_files": []
+          },
+          {
+            "score": 7.5,
+            "always_on_tokens": 2400,
+            "total_tokens": 10800,
+            "opened_files": []
+          }
+        ],
+        "compiled": [
+          {
+            "score": 8.5,
+            "always_on_tokens": 160,
+            "total_tokens": 3900,
+            "opened_files": [
+              "SKILL.md",
+              "references/core-rules.md",
+              "modules/outcomes/audit-page/SKILL.md"
+            ]
+          },
+          {
+            "score": 9.0,
+            "always_on_tokens": 160,
+            "total_tokens": 3800,
+            "opened_files": [
+              "SKILL.md",
+              "references/core-rules.md",
+              "modules/outcomes/audit-page/SKILL.md"
+            ]
+          },
+          {
+            "score": 8.5,
+            "always_on_tokens": 160,
+            "total_tokens": 4050,
+            "opened_files": [
+              "SKILL.md",
+              "modules/outcomes/audit-page/SKILL.md"
+            ]
+          }
+        ],
+        "zero_skill": [
+          {
+            "score": 5.5,
+            "always_on_tokens": 0,
+            "total_tokens": 2500,
+            "opened_files": []
+          },
+          {
+            "score": 5.0,
+            "always_on_tokens": 0,
+            "total_tokens": 2400,
+            "opened_files": []
+          },
+          {
+            "score": 5.5,
+            "always_on_tokens": 0,
+            "total_tokens": 2650,
+            "opened_files": []
+          }
+        ]
+      }
+    }
+  ]
+}
