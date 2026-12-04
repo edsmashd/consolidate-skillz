@@ -1,10 +1,10 @@
 ---
 name: consolidate-skillz
-description: Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex with code-enforced checks and blinded ablation proof.
+description: Decompile, prune, reconcile, and recompile bloated agent skills and repo context docs (AGENTS.md, CLAUDE.md, specs) into code-enforced checks and lean meta-skills tuned for Claude, Gemini, or ChatGPT/Codex with blinded ablation proof.
 license: MIT
 metadata:
   author: edsmashd
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Consolidate Skillz
@@ -27,6 +27,7 @@ Read each reference only at the step that requires it.
 | [references/agent-model-tuning.md](references/agent-model-tuning.md) | Step 4, when porting or subtly tuning skills across Claude, Gemini, and ChatGPT/Codex |
 | [references/failure-states.md](references/failure-states.md) | Step 5, to run the pre-ship audit and 3-lens stress test against known skill pathologies |
 | [references/ablation-and-proof.md](references/ablation-and-proof.md) | Step 6, to run blinded 3-condition ablation, file-open leak audits, and anti-reward-hacking checks |
+| [modules/outcomes/repo-context-audit/SKILL.md](modules/outcomes/repo-context-audit/SKILL.md) | Scope 4, when auditing a software repo's `AGENTS.md`, `CLAUDE.md`, rules, specs, and CI to replace prose with code |
 
 ## Scope calibration
 
@@ -37,7 +38,7 @@ Match compilation effort to the size of the target corpus. Do not bury a single-
 | **1. Surgical Prune** | 1 bloated `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or single `SKILL.md` | Inventory, delete restatements/dead advice, extract lints, lint | `lint_compiled_skill.py --strict` + diff review |
 | **2. Domain Consolidation** | 2 to 8 overlapping skills in one craft or workflow | Full 7-step loop: IR, triage, conflict log, hub + modules, lint, ablation, folder cleanup | Lint + 1 to 2 task blinded ablation + clean post-cleanup inventory |
 | **3. Multi-Tool Meta-OS** | 8+ skills across tools, formats, and shared verification | 4-layer OS (harness hooks, lean hub + IR/CLI kernel, cross-cutting layer, modules + profiles) | Lint + known-bad checks + 2 to 3 task ablation |
-| **4. Repo Context Audit** | Mixed workspace instructions, skills, hooks, and helper scripts | Full-repo inventory, constant-drift sweep across markdown and scripts, code extraction, ablation | Lint + script sync checks + ablation scorecard |
+| **4. Repo Context Audit** | Software repo instructions (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, specs, skills, CI) | Load [modules/outcomes/repo-context-audit/SKILL.md](modules/outcomes/repo-context-audit/SKILL.md): `--repo-audit`, code/CI extraction, blinded commit ablation | Lint + CI/probe checks + ablation scorecard |
 
 ## Seven-step compilation loop
 

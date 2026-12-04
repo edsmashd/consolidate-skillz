@@ -4,7 +4,7 @@ An open-source, MIT-licensed meta-skill and zero-dependency Python verification 
 
 ## What it does
 
-1. **Inventories and decompiles** every skill, reference doc, hook, and helper script, measuring always-on vs on-demand token tax, YAML syntax defects, trigger collisions, concrete path leaks, passive opt-in phrasing, and numeric constant drift.
+1. **Inventories and decompiles** every skill, reference doc, hook, helper script, and repo instruction/spec file (`--repo-audit`), measuring always-on vs on-demand token tax, YAML syntax defects, trigger collisions, duplicate docs, missing/nested CI, concrete path leaks, passive opt-in phrasing, and numeric constant drift.
 2. **Triages prose vs code:** deletes restatements and model-handicapping workarounds, converts mechanically enforceable rules into linters, schemas, hooks, or tests, and isolates machine/brand specifics into `profiles/_template/`.
 3. **Reconciles conflicts explicitly** by domain scoping, live resource state, or sharper defaults (`references/conflict-log.md`), preserving specialized native tools instead of flattening them.
 4. **Compiles hub-and-spoke modules** with strict token/line budgets, explicit positive and negative module boundaries, cross-harness parity, and subtle cross-model tuning (`references/agent-model-tuning.md`) for porting skills cleanly across Claude, Gemini, and ChatGPT/Codex.
@@ -60,10 +60,14 @@ Run scripts/inventory_skills.py first, triage prose into deterministic checks wh
 
 ```bash
 python scripts/inventory_skills.py path/to/skills --format md
-python scripts/inventory_skills.py path/to/repo --format json --fail-on-errors
+python scripts/inventory_skills.py path/to/repo --repo-audit --format json --fail-on-errors
 ```
 
-Flags broken YAML frontmatter, oversized descriptions (`> 280` chars), oversized skill bodies (`> 220` lines), duplicate names, pairwise trigger Jaccard collisions, hardcoded user paths, passive opt-in wording, and conflicting numeric constants across markdown and scripts.
+Flags broken YAML frontmatter, oversized descriptions (`> 280` chars), oversized skill bodies (`> 220` lines), duplicate names, pairwise trigger Jaccard collisions, hardcoded user paths, passive opt-in wording, conflicting numeric constants across markdown and scripts, and (with `--repo-audit`) non-README repo doc bloat, duplicate docs, bloated root `AGENTS.md`/`CLAUDE.md`, and missing or nested-only CI workflows.
+
+### Built-in outcome module: Repo Context Audit
+
+Load [`modules/outcomes/repo-context-audit/SKILL.md`](modules/outcomes/repo-context-audit/SKILL.md) to run a full Poteto-style repository context audit: inventory all unstructured agent-facing markdown in a repo, move mechanically enforceable rules into linters, types, CI, and tests, delete restatements, and run blinded 3-condition commit ablations (`Full` vs `Pruned/Domain-only` vs `Minimal Root`) so only prose that earns its context window survives.
 
 ### 2. Lint a compiled skill package
 

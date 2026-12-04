@@ -10,6 +10,7 @@ threshold drift across markdown and scripts.
 """
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -536,6 +537,7 @@ def analyze_corpus(
     max_desc_chars: int = 280,
     max_skill_lines: int = 220,
     collision_threshold: float = 0.30,
+    repo_audit: bool = False,
 ) -> Dict[str, Any]:
     """Run full corpus inventory and return structured diagnostics."""
     skill_paths, ref_paths, script_paths = discover_files(targets)
@@ -754,8 +756,94 @@ def analyze_corpus(
                 )
             )
 
-    total_bytes = sum(s.bytes for s in skills) + sum(r.bytes for r in references) + sum(sc.bytes for sc in scripts)
-    total_tokens = sum(s.approx_tokens for s in skills) + sum(r.approx_tokens for r in references)
+    repo_docs: List[SupportingFileRecord] = []
+    if repo_audit:
+        seen_known = {p.resolve() for p in skill_paths + ref_paths + script_paths}
+        doc_hashes: Dict[str, List[str]] = {}
+        for target in targets:
+            root = target.resolve()
+            if not root.is_dir():
+                continue
+            root_ci = list((root / ".github" / "workflows").glob("*.y*ml")) if (root / ".github" / "workflows").is_dir() else []
+            nested_ci: List[str] = []
+            for dirpath, dirnames, filenames in os.walk(root):
+                dirnames[:] = sorted(d for d in dirnames if d not in SKIP_DIRS)
+                dp = Path(dirpath)
+                if dp.name == "workflows" and dp.parent.name == ".github" and dp.parent.parent != root:
+                    for fn in filenames:
+                        if fn.endswith((".yml", ".yaml")):
+                            nested_ci.append(rel_display(dp / fn, targets))
+                for fname in sorted(filenames):
+                    fpath = dp / fname
+                    if fpath.suffix.lower() != ".md" or fpath.name.lower() in ("readme.md", "license.md", "changelog.md", "credits.md"):
+                        continue
+                    if fpath.resolve() in seen_known:
+                        continue
+                    text = read_text_utf8(fpath)
+                    rel = rel_display(fpath, targets)
+                    repo_docs.append(
+                        SupportingFileRecord(
+                            path=rel,
+                            kind="repo_doc",
+                            lines=len(text.splitlines()),
+                            bytes=len(text.encode("utf-8")),
+                            approx_tokens=approx_tokens(text),
+                        )
+                    )
+                    norm = re.sub(r"\s+", " ", text.strip())
+                    if len(norm) >= 120:
+                        digest = hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
+                        doc_hashes.setdefault(digest, []).append(rel)
+            if not root_ci and nested_ci:
+                findings.append(
+                    Finding(
+                        severity="ERROR",
+                        code="NESTED_ONLY_CI",
+                        path=rel_display(root, targets),
+                        message=f"No root .github/workflows CI found, only nested workflow(s): {', '.join(nested_ci[:4])}",
+                    )
+                )
+            elif not root_ci:
+                findings.append(
+                    Finding(
+                        severity="WARNING",
+                        code="MISSING_ROOT_CI",
+                        path=rel_display(root, targets),
+                        message="No root .github/workflows/*.yml CI found to enforce mechanical rules in code",
+                    )
+                )
+        for s in skills:
+            if s.kind == "always_on_context" and s.body_lines > 200:
+                findings.append(
+                    Finding(
+                        severity="WARNING",
+                        code="BLOATED_ROOT_CONTEXT",
+                        path=s.path,
+                        message=f"Always-on context file is {s.body_lines} lines (target <= 200); move enforceable rules into CI/lints",
+                    )
+                )
+        for _, paths_list in sorted(doc_hashes.items()):
+            if len(paths_list) > 1:
+                findings.append(
+                    Finding(
+                        severity="WARNING",
+                        code="DUPLICATE_DOC",
+                        path=paths_list[0],
+                        message=f"Duplicate markdown content across {len(paths_list)} files: {', '.join(paths_list[:5])}",
+                    )
+                )
+
+    total_bytes = (
+        sum(s.bytes for s in skills)
+        + sum(r.bytes for r in references)
+        + sum(sc.bytes for sc in scripts)
+        + sum(d.bytes for d in repo_docs)
+    )
+    total_tokens = (
+        sum(s.approx_tokens for s in skills)
+        + sum(r.approx_tokens for r in references)
+        + sum(d.approx_tokens for d in repo_docs)
+    )
     always_on_tokens = sum(s.always_on_tokens for s in skills)
     error_count = sum(1 for f in findings if f.severity == "ERROR")
     warning_count = sum(1 for f in findings if f.severity == "WARNING")
@@ -765,6 +853,7 @@ def analyze_corpus(
             "skill_count": len(skills),
             "reference_count": len(references),
             "script_count": len(scripts),
+            "repo_doc_count": len(repo_docs),
             "always_on_approx_tokens": always_on_tokens,
             "total_markdown_approx_tokens": total_tokens,
             "total_bytes": total_bytes,
@@ -775,6 +864,7 @@ def analyze_corpus(
         "skills": [asdict(s) for s in skills],
         "references": [asdict(r) for r in references],
         "scripts": [asdict(sc) for sc in scripts],
+        "repo_docs": [asdict(d) for d in repo_docs],
         "findings": [asdict(f) for f in findings],
     }
 
@@ -827,6 +917,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--max-desc-chars", type=int, default=280, help="Max description length warning threshold")
     parser.add_argument("--max-skill-lines", type=int, default=220, help="Max skill body line warning threshold")
     parser.add_argument("--collision-threshold", type=float, default=0.30, help="Jaccard threshold for trigger collision warnings")
+    parser.add_argument("--repo-audit", action="store_true", help="Also inventory non-README repo markdown docs, duplicate docs, bloated root context, and CI presence")
     parser.add_argument("--fail-on-errors", action="store_true", help="Exit 1 if any ERROR findings exist")
     args = parser.parse_args(argv)
 
@@ -841,6 +932,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         max_desc_chars=args.max_desc_chars,
         max_skill_lines=args.max_skill_lines,
         collision_threshold=args.collision_threshold,
+        repo_audit=args.repo_audit,
     )
 
     if args.format == "json":

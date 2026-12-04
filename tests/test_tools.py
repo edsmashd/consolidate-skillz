@@ -79,6 +79,27 @@ class TestInventorySkills(unittest.TestCase):
         self.assertEqual(fm.data["homepage"], "https://example.com/docs")
         self.assertEqual(fm.data["tags"], ["alpha", "beta"])
 
+    def test_repo_audit_detects_nested_ci_bloated_root_and_duplicate_docs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "AGENTS.md").write_text("\n".join(f"Rule line {i}" for i in range(215)), encoding="utf-8")
+            (root / "docs").mkdir()
+            dup_body = "Shared architecture specification prose repeated verbatim across docs. " * 4
+            (root / "docs" / "spec-a.md").write_text(dup_body, encoding="utf-8")
+            (root / "docs" / "spec-b.md").write_text(dup_body, encoding="utf-8")
+            nested_ci = root / "subapp" / ".github" / "workflows"
+            nested_ci.mkdir(parents=True)
+            (nested_ci / "ci.yml").write_text("name: nested\n", encoding="utf-8")
+
+            proc = run_cli("inventory_skills.py", [str(root), "--repo-audit", "--format", "json"])
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            report = json.loads(proc.stdout)
+            codes = {f["code"] for f in report["findings"]}
+            self.assertIn("NESTED_ONLY_CI", codes)
+            self.assertIn("BLOATED_ROOT_CONTEXT", codes)
+            self.assertIn("DUPLICATE_DOC", codes)
+            self.assertEqual(report["summary"]["repo_doc_count"], 2)
+
 
 class TestLintCompiledSkill(unittest.TestCase):
     def test_strict_fails_on_known_bad_compiled(self) -> None:
