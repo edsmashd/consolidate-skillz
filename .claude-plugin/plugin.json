@@ -1,6 +1,6 @@
 {
   "name": "consolidate-skillz",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Decompile, prune, reconcile, and recompile bloated or conflicting agent skills, rules, and docs into lean hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex with code-enforced checks and blinded ablation proof.",
   "author": {
     "name": "edsmashd"

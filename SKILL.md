@@ -4,7 +4,7 @@ description: Decompile, prune, reconcile, and recompile bloated or conflicting a
 license: MIT
 metadata:
   author: edsmashd
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Consolidate Skillz
@@ -13,7 +13,7 @@ Agent-facing prose degrades execution when it grows bloated, duplicated, stale, 
 
 ## Permission and safety rule
 
-Never delete or overwrite the user's original skills, rules, or configuration files in place without explicit approval. Write compiled outputs into a staging directory or a clean git branch first, run verification there, and present a clear diff before replacing existing files.
+Never delete or overwrite the user's original skills, rules, or configuration files in place without explicit approval. Write compiled outputs into a staging directory or a clean git branch first, run verification there, and present a clear diff and cleanup manifest before replacing or removing existing files. Once verified and approved, cleaning up superseded skills and duplicates from the active skills folder is a required final step so old skills never collide with the compiled skill.
 
 ## Reference map
 
@@ -35,11 +35,11 @@ Match compilation effort to the size of the target corpus. Do not bury a single-
 | Scope | Target corpus | Required steps | Proof bar |
 |---|---|---|---|
 | **1. Surgical Prune** | 1 bloated `AGENTS.md`, `CLAUDE.md`, `.cursorrules`, or single `SKILL.md` | Inventory, delete restatements/dead advice, extract lints, lint | `lint_compiled_skill.py --strict` + diff review |
-| **2. Domain Consolidation** | 2 to 8 overlapping skills in one craft or workflow | Full 6-step loop: IR, triage, conflict log, hub + modules, lint, ablation | Lint + 1 to 2 task blinded ablation |
+| **2. Domain Consolidation** | 2 to 8 overlapping skills in one craft or workflow | Full 7-step loop: IR, triage, conflict log, hub + modules, lint, ablation, folder cleanup | Lint + 1 to 2 task blinded ablation + clean post-cleanup inventory |
 | **3. Multi-Tool Meta-OS** | 8+ skills across tools, formats, and shared verification | 4-layer OS (harness hooks, lean hub + IR/CLI kernel, cross-cutting layer, modules + profiles) | Lint + known-bad checks + 2 to 3 task ablation |
 | **4. Repo Context Audit** | Mixed workspace instructions, skills, hooks, and helper scripts | Full-repo inventory, constant-drift sweep across markdown and scripts, code extraction, ablation | Lint + script sync checks + ablation scorecard |
 
-## Six-step compilation loop
+## Seven-step compilation loop
 
 ### Step 1: Inventory and exhaustive decompile
 
@@ -101,6 +101,15 @@ Read [references/ablation-and-proof.md](references/ablation-and-proof.md) for Sc
    python scripts/score_ablation.py <results.json> --format md
    ```
 5. Turn recurring failure modes into tests or lints, never new prose. Deliver the compiled package, `provenance.md`, `conflict-log.md`, lint output, and ablation scorecard.
+
+### Step 7: Clean up the skills folder (after verification and approval)
+
+Leaving old source skills next to a newly compiled meta-skill causes router collisions, stale activations, and double token cost. Follow Phase 3 in [references/decompile-recompile-workflows.md](references/decompile-recompile-workflows.md):
+
+1. Present the exact **Cleanup Manifest** (superseded source skills to archive/remove, duplicate copies across harness folders, stale plugin caches or orphan temp folders, and dead zero-value skills) and get explicit user approval before modifying active folders.
+2. Archive superseded originals into a timestamped backup folder (or verify a clean git commit/tag) before deleting them from active discovery roots.
+3. Install the compiled skill into the canonical skills directory (using symlinks or explicit sync rather than drifting manual copies across `.agents/skills`, `.claude/skills`, `.gemini/config/skills`, `.codex/skills`, and `.cursor/skills`), and purge stale plugin cache versions that shadow newer installs.
+4. Re-run `python scripts/inventory_skills.py <active_skill_roots> --format md` to verify zero duplicate names, zero superseded trigger collisions, and lower always-on token cost.
 
 ## Anti-bloat maintenance ladder
 

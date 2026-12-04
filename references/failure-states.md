@@ -1,6 +1,6 @@
 # Failure States in Agent Skills and Context Files
 
-Audit compiled skills against all 17 failure states below before shipping. Each pattern comes from real multi-skill consolidations, cross-model ports, and context-file ablations.
+Audit compiled skills against all 18 failure states below before shipping. Each pattern comes from real multi-skill consolidations, cross-model ports, and context-file ablations.
 
 ---
 
@@ -105,3 +105,9 @@ Audit compiled skills against all 17 failure states below before shipping. Each 
 - **Why It Hurts Agents:** Causes hallucinated sensory verdicts, over-caution or early stopping, wasted tokens on dead formatting syntax, or reasoning degradation on the target model.
 - **Detection:** Audit for locked harness tool names, assumed modalities (hearing/vision/parallel subagents), chain-of-thought micromanagement, and screaming warnings; run a 2-task smoke ablation on the target agent.
 - **Fix:** Keep one harness-neutral core `SKILL.md`, enforce invariants in code, apply subtle target-agent adjustments from `references/agent-model-tuning.md`, and verify on the target model.
+
+### 18. Orphaned Source Skills Left Behind (Unfinished Cleanup)
+- **Sign:** A newly compiled meta-skill is installed while the old fragmented skills it replaced, duplicate cross-harness copies, or older plugin cache versions remain active in discovery folders.
+- **Why It Hurts Agents:** Doubles always-on system-prompt token tax, causes immediate router trigger collisions, and lets agents randomly invoke outdated skills instead of the compiled meta-skill.
+- **Detection:** Run `inventory_skills.py` across all active skill roots and check for `DUPLICATE_NAME`, high `TRIGGER_COLLISION` scores, and duplicate standalone vs plugin installs.
+- **Fix:** Execute Step 7 (archive originals with user approval, delete superseded sources and stale caches from active roots, unify canonical directories, and re-verify with `inventory_skills.py`).

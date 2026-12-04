@@ -8,7 +8,7 @@ An open-source, MIT-licensed meta-skill and zero-dependency Python verification 
 2. **Triages prose vs code:** deletes restatements and model-handicapping workarounds, converts mechanically enforceable rules into linters, schemas, hooks, or tests, and isolates machine/brand specifics into `profiles/_template/`.
 3. **Reconciles conflicts explicitly** by domain scoping, live resource state, or sharper defaults (`references/conflict-log.md`), preserving specialized native tools instead of flattening them.
 4. **Compiles hub-and-spoke modules** with strict token/line budgets, explicit positive and negative module boundaries, cross-harness parity, and subtle cross-model tuning (`references/agent-model-tuning.md`) for porting skills cleanly across Claude, Gemini, and ChatGPT/Codex.
-5. **Verifies empirically** via deterministic linting, known-bad failure proof, transcript file-open audits, and blinded 3-condition ablation (`Original` vs `Compiled` vs `Zero-Skill`).
+5. **Verifies empirically and cleans up active skill folders** via deterministic linting, known-bad failure proof, transcript file-open audits, blinded 3-condition ablation (`Original` vs `Compiled` vs `Zero-Skill`), and approval-gated archival/removal of superseded skills, duplicate copies, and stale plugin caches.
 
 ## Installation
 
@@ -102,6 +102,7 @@ Computes per-condition medians and deltas across `original`, `compiled`, and `ze
 | 15 | Stale constant drift across scripts | `THRESHOLD_DRIFT` scans both markdown and `scripts/` |
 | 16 | Unverified self-graded compilation | Known-bad failure proofs + blinded 3-condition ablation |
 | 17 | Cross-model mismatch (unported quirks) | Portable core + `references/agent-model-tuning.md` + target-model ablation |
+| 18 | Orphaned source skills left behind | Step 7 approval-gated archive/cleanup + post-cleanup `inventory_skills.py` check |
 
 ## Running the tests
 

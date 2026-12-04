@@ -88,3 +88,28 @@ Pick the cleanest structural base (usually Candidate B for Scope 2, Candidate C 
    - Zero historical narration ("previously", "consolidated from", "when we merged").
    - Place all attribution, kept/discarded tracking, and conflict rulings strictly inside `references/provenance.md`, `references/conflict-log.md`, and `LICENSE-NOTICE.md`.
 3. Update all relative markdown links and script constants in lockstep, then run `lint_compiled_skill.py --strict`.
+
+---
+
+## Phase 3: Post-Consolidation Skills Folder Cleanup Protocol
+
+Consolidation is incomplete until the active skills folders are cleaned up. Leaving superseded source skills beside a new meta-skill guarantees trigger collisions and doubles always-on prompt overhead.
+
+### Pre-cleanup safety gates (all required)
+1. Compiled skill passes `python scripts/lint_compiled_skill.py <staging_dir> --strict`.
+2. Verification / ablation meets the scope proof bar.
+3. User explicitly approves the **Cleanup Manifest** listing every folder, duplicate, and plugin cache slated for archival or removal.
+4. Every removed skill is first moved to a timestamped archive folder (for example `<backup_dir>/skills-archive-YYYY-MM-DD/`) or confirmed tracked in a clean git commit.
+
+### Four cleanup targets
+1. **Superseded source skills:** Remove every source skill whose craft was merged into the new meta-skill or its `modules/` from active discovery folders.
+2. **Cross-harness duplicate copies:** Keep one canonical copy of each skill and link or sync secondary harness roots (`~/.agents/skills`, `~/.claude/skills`, `~/.gemini/config/skills`, `~/.codex/skills`, `.cursor/skills`) rather than letting multiple copies accumulate and trigger duplicate-name collisions.
+3. **Stale plugin caches and shadow installs:** Uninstall or purge older plugin cache versions that duplicate or shadow a newer standalone skill (and remove orphaned temp clone directories inside plugin cache folders).
+4. **Unnecessary and dead-weight skills:** Archive skills that are obsolete, project-specific orphans no longer in active use, already covered by built-in agent capabilities, or proven `0%` open-rate dead weight.
+
+### Post-cleanup verification
+Run a final discovery pass across all active roots:
+```bash
+python scripts/inventory_skills.py <active_skill_roots> --format md
+```
+Confirm `DUPLICATE_NAME: 0`, zero trigger collisions against retired skills, and a lower always-on token total than the pre-consolidation baseline.
