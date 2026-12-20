@@ -1,7 +1,7 @@
 ---
 name: consolidate-skillz
 description: Decompile, prune, reconcile, and recompile bloated agent skills and repo context docs (AGENTS.md, CLAUDE.md, specs) into code-enforced checks and lean meta-skills tuned for Claude, Gemini, or ChatGPT/Codex with blinded ablation proof.
-license: MIT
+license: LicenseRef-MITNC-1.0
 metadata:
   author: edsmashd
   version: "1.3.0"
