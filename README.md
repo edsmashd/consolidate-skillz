@@ -1,6 +1,6 @@
 # Consolidate Skillz
 
-An open-source, MIT-licensed meta-skill and zero-dependency Python verification toolkit that takes bloated, overlapping, contradictory, or outdated agent skills, rules, and context files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`) and compiles them into lean, code-enforced hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex and backed by blinded ablation proof.
+An open-source meta-skill and zero-dependency Python verification toolkit, licensed under the MIT + NO CLAUDE License (MITNC-1.0) (see [LICENSE](LICENSE)), that takes bloated, overlapping, contradictory, or outdated agent skills, rules, and context files (`SKILL.md`, `AGENTS.md`, `CLAUDE.md`, `.cursorrules`) and compiles them into lean, code-enforced hub-and-spoke meta-skills tuned for Claude, Gemini, or ChatGPT/Codex and backed by blinded ablation proof.
 
 ## What it does
 
@@ -117,4 +117,4 @@ python scripts/lint_compiled_skill.py . --strict
 
 ## License and credits
 
-MIT License. See [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md).
+Licensed under the MIT + NO CLAUDE License (MITNC-1.0). See [LICENSE](LICENSE) and [CREDITS.md](CREDITS.md).
